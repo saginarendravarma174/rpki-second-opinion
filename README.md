@@ -16,7 +16,20 @@
 
 > **Version 0.1.0. A test instrument, not a production checker.** It uses test keys only and never touches the real RPKI. Do not feed its output to routers. What has been run is under [Results](#results), and what it cannot tell you is under [Honest limits](#honest-limits).
 
-**Contents:** [The problem](#the-problem) · [What this adds](#what-this-adds) · [Results](#results) · [Try it](#try-it) · [The five commands](#the-five-commands) · [Signature suites](#signature-suites) · [Comparing with other checkers](#comparing-with-other-checkers) · [Honest limits](#honest-limits) · [Tested](#tested) · [Related work](#related-work) · [Design](docs/DESIGN.md) · [Findings](FINDINGS.md)
+## Contents
+
+- [The problem](#the-problem)
+- [What this adds](#what-this-adds)
+- [Results](#results)
+- [Try it](#try-it)
+- [The five commands](#the-five-commands)
+- [Signature suites](#signature-suites)
+- [Comparing with other checkers](#comparing-with-other-checkers)
+- [Honest limits](#honest-limits)
+- [Tested](#tested)
+- [Related work](#related-work)
+- [Design](docs/DESIGN.md)
+- [Findings](FINDINGS.md)
 
 ## The problem
 
