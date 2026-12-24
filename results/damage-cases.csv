@@ -1,0 +1,104 @@
+set,case,what,ta_suite,suite,expected,second_opinion,rpki_client_patched,rpki_client_unmodified,routinator_patched,agree
+composite-mldsa65-p256,authority-expired,the authority's certificate expired yesterday,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-key-parameters-null,the authority's public key identifier has NULL parameters,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-resources-exceed-parent,the lower authority claims addresses its parent does not hold,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,authority-revoked,the authority's certificate is on its parent's revocation list,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-signature-ecdsa-part-removed,the authority's certificate has a combined signature cut down to its ML-DSA part,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-signature-first-part-flipped,the authority's certificate has one bit changed near the start of its signature,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-signature-last-part-flipped,the authority's certificate has one bit changed near the end of its signature,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-signature-mislabelled,the authority's certificate carries a correct signature whose label names the other new suite,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,authority-signature-parameters-null,the authority's certificate has NULL parameters on its signature algorithm,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,clean,nothing is wrong,composite-mldsa65-p256,composite-mldsa65-p256,8,8,8,,8,True
+composite-mldsa65-p256,crl-signature-flipped,the revocation list's signature has one bit changed,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,crl-stale,the revocation list's next-update time has passed,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,manifest-file-missing,the manifest lists a file that is not there,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,manifest-hash-wrong,the manifest lists a wrong hash for one ROA (RFC 9286: nothing at this publication point may be used),composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,manifest-signature-flipped,the manifest's signature has one bit changed,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,manifest-stale,the manifest's next-update time has passed,composite-mldsa65-p256,composite-mldsa65-p256,0,0,0,,0,True
+composite-mldsa65-p256,roa-certificate-expired,the ROA's certificate expired an hour ago,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-inner-algorithm-differs,the embedded certificate names RSA inside and the real algorithm outside,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-key-id-wrong,the embedded certificate's key identifier is not the hash of its key,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-key-parameters-null,the embedded certificate's public key identifier has NULL parameters,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-key-truncated,the embedded certificate's public key is one byte short,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-revoked,the ROA's certificate is on the revocation list,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-rsa-under-new-suite,a ROA signed with a one-time RSA key under an authority of another suite (the draft leaves this open; this checker's default refuses it),composite-mldsa65-p256,composite-mldsa65-p256,6,6,8,,8,False
+composite-mldsa65-p256,roa-certificate-signature-ecdsa-part-removed,the embedded certificate's combined signature cut down to its ML-DSA part,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-signature-first-part-flipped,the embedded certificate's signature has one bit changed near the start,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-signature-last-part-flipped,the embedded certificate's signature has one bit changed near the end,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-signature-mislabelled,the embedded certificate carries a correct signature whose label names the other new suite,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-certificate-signature-parameters-null,the embedded certificate's signature algorithm has NULL parameters,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-content-changed-after-signing,one bit of the ROA's content changed after it was signed,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-digest-parameters-null,SHA-512 identifier written with NULL parameters; the draft says they are absent,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-digest-sha256,new-suite object that uses SHA-256 where the draft requires SHA-512,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,8,False
+composite-mldsa65-p256,roa-prefix-not-held,the ROA approves a prefix its certificate does not hold,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-signature-ecdsa-part-removed,combined signature cut down to its ML-DSA part only,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-signature-ecdsa-second-form,"the ECDSA part replaced by its mathematically equivalent twin (s becomes n-s); still a valid signature, and the manifest lists the changed file's hash",composite-mldsa65-p256,composite-mldsa65-p256,8,8,8,,8,True
+composite-mldsa65-p256,roa-signature-first-part-flipped,one bit changed near the start of the signature (the ML-DSA part of a combined signature),composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-signature-last-part-flipped,one bit changed near the end of the signature (the ECDSA part of a combined signature),composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-signature-mislabelled,"a correct signature whose label names the other new suite (plain ML-DSA-65 on a combined key, or the reverse)",composite-mldsa65-p256,composite-mldsa65-p256,6,6,8,,6,False
+composite-mldsa65-p256,roa-signature-parameters-null,signature algorithm identifier written with NULL parameters,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-signature-parts-swapped,combined signature with ECDSA first and ML-DSA second,composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+composite-mldsa65-p256,roa-signing-time-missing,no signing-time attribute (required by RFC 9589),composite-mldsa65-p256,composite-mldsa65-p256,6,6,6,,6,True
+ml-dsa-65,authority-expired,the authority's certificate expired yesterday,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,authority-key-parameters-null,the authority's public key identifier has NULL parameters,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,authority-resources-exceed-parent,the lower authority claims addresses its parent does not hold,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,authority-revoked,the authority's certificate is on its parent's revocation list,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,authority-signature-first-part-flipped,the authority's certificate has one bit changed near the start of its signature,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,authority-signature-last-part-flipped,the authority's certificate has one bit changed near the end of its signature,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,authority-signature-mislabelled,the authority's certificate carries a correct signature whose label names the other new suite,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,authority-signature-parameters-null,the authority's certificate has NULL parameters on its signature algorithm,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,clean,nothing is wrong,ml-dsa-65,ml-dsa-65,8,8,8,,8,True
+ml-dsa-65,crl-signature-flipped,the revocation list's signature has one bit changed,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,crl-stale,the revocation list's next-update time has passed,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,manifest-file-missing,the manifest lists a file that is not there,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,manifest-hash-wrong,the manifest lists a wrong hash for one ROA (RFC 9286: nothing at this publication point may be used),ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,manifest-signature-flipped,the manifest's signature has one bit changed,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,manifest-stale,the manifest's next-update time has passed,ml-dsa-65,ml-dsa-65,0,0,0,,0,True
+ml-dsa-65,roa-certificate-expired,the ROA's certificate expired an hour ago,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-inner-algorithm-differs,the embedded certificate names RSA inside and the real algorithm outside,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-key-id-wrong,the embedded certificate's key identifier is not the hash of its key,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-key-parameters-null,the embedded certificate's public key identifier has NULL parameters,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-key-truncated,the embedded certificate's public key is one byte short,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-revoked,the ROA's certificate is on the revocation list,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-rsa-under-new-suite,a ROA signed with a one-time RSA key under an authority of another suite (the draft leaves this open; this checker's default refuses it),ml-dsa-65,ml-dsa-65,6,6,8,,8,False
+ml-dsa-65,roa-certificate-signature-first-part-flipped,the embedded certificate's signature has one bit changed near the start,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-signature-last-part-flipped,the embedded certificate's signature has one bit changed near the end,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-signature-mislabelled,the embedded certificate carries a correct signature whose label names the other new suite,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-certificate-signature-parameters-null,the embedded certificate's signature algorithm has NULL parameters,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-content-changed-after-signing,one bit of the ROA's content changed after it was signed,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-digest-parameters-null,SHA-512 identifier written with NULL parameters; the draft says they are absent,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-digest-sha256,new-suite object that uses SHA-256 where the draft requires SHA-512,ml-dsa-65,ml-dsa-65,6,6,6,,8,False
+ml-dsa-65,roa-prefix-not-held,the ROA approves a prefix its certificate does not hold,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-signature-first-part-flipped,one bit changed near the start of the signature (the ML-DSA part of a combined signature),ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-signature-last-part-flipped,one bit changed near the end of the signature (the ECDSA part of a combined signature),ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-signature-mislabelled,"a correct signature whose label names the other new suite (plain ML-DSA-65 on a combined key, or the reverse)",ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-signature-parameters-null,signature algorithm identifier written with NULL parameters,ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+ml-dsa-65,roa-signing-time-missing,no signing-time attribute (required by RFC 9589),ml-dsa-65,ml-dsa-65,6,6,6,,6,True
+rsa,authority-expired,the authority's certificate expired yesterday,rsa,rsa,0,0,0,0,0,True
+rsa,authority-resources-exceed-parent,the lower authority claims addresses its parent does not hold,rsa,rsa,6,6,6,6,6,True
+rsa,authority-revoked,the authority's certificate is on its parent's revocation list,rsa,rsa,0,0,0,0,0,True
+rsa,authority-signature-first-part-flipped,the authority's certificate has one bit changed near the start of its signature,rsa,rsa,0,0,0,0,0,True
+rsa,authority-signature-last-part-flipped,the authority's certificate has one bit changed near the end of its signature,rsa,rsa,0,0,0,0,0,True
+rsa,clean,nothing is wrong,rsa,rsa,8,8,8,8,8,True
+rsa,crl-signature-flipped,the revocation list's signature has one bit changed,rsa,rsa,0,0,0,0,0,True
+rsa,crl-stale,the revocation list's next-update time has passed,rsa,rsa,0,0,0,0,0,True
+rsa,manifest-file-missing,the manifest lists a file that is not there,rsa,rsa,0,0,0,0,0,True
+rsa,manifest-hash-wrong,the manifest lists a wrong hash for one ROA (RFC 9286: nothing at this publication point may be used),rsa,rsa,0,0,0,0,0,True
+rsa,manifest-signature-flipped,the manifest's signature has one bit changed,rsa,rsa,0,0,0,0,0,True
+rsa,manifest-stale,the manifest's next-update time has passed,rsa,rsa,0,0,0,0,0,True
+rsa,roa-certificate-expired,the ROA's certificate expired an hour ago,rsa,rsa,6,6,6,6,6,True
+rsa,roa-certificate-key-id-wrong,the embedded certificate's key identifier is not the hash of its key,rsa,rsa,6,6,6,6,6,True
+rsa,roa-certificate-key-truncated,the embedded certificate's public key is one byte short,rsa,rsa,6,6,6,6,6,True
+rsa,roa-certificate-revoked,the ROA's certificate is on the revocation list,rsa,rsa,6,6,6,6,6,True
+rsa,roa-certificate-signature-first-part-flipped,the embedded certificate's signature has one bit changed near the start,rsa,rsa,6,6,6,6,6,True
+rsa,roa-certificate-signature-last-part-flipped,the embedded certificate's signature has one bit changed near the end,rsa,rsa,6,6,6,6,6,True
+rsa,roa-content-changed-after-signing,one bit of the ROA's content changed after it was signed,rsa,rsa,6,6,6,6,6,True
+rsa,roa-digest-sha512-with-rsa,an RSA-signed object that uses SHA-512 where RFC 7935 requires SHA-256,rsa,rsa,6,6,6,6,8,False
+rsa,roa-prefix-not-held,the ROA approves a prefix its certificate does not hold,rsa,rsa,6,6,6,6,6,True
+rsa,roa-signature-first-part-flipped,one bit changed near the start of the signature (the ML-DSA part of a combined signature),rsa,rsa,6,6,6,6,6,True
+rsa,roa-signature-last-part-flipped,one bit changed near the end of the signature (the ECDSA part of a combined signature),rsa,rsa,6,6,6,6,6,True
+rsa,roa-signing-time-missing,no signing-time attribute (required by RFC 9589),rsa,rsa,6,6,6,6,6,True
+mixed-composite-mldsa65-p256-over-rsa,clean,nothing is wrong,composite-mldsa65-p256,rsa,8,8,8,,8,True
+mixed-ml-dsa-65-over-composite-mldsa65-p256,clean,nothing is wrong,ml-dsa-65,composite-mldsa65-p256,8,8,8,,8,True
+mixed-rsa-over-composite-mldsa65-p256,clean,nothing is wrong,rsa,composite-mldsa65-p256,8,8,8,,8,True
+mixed-rsa-over-ml-dsa-65,clean,nothing is wrong,rsa,ml-dsa-65,8,8,8,,8,True

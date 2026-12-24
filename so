@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the checker. Build first with: mvn -q package
+here=$(cd "$(dirname "$0")" && pwd)
+exec java -Xss8m ${SO_JAVA_OPTS:-} -jar "$here/target/second-opinion-0.1.0.jar" "$@"
