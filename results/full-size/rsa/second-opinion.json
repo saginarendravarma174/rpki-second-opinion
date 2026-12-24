@@ -1,7 +1,7 @@
 {
   "checker": "second-opinion 0.1.0",
   "crypto": "Bouncy Castle 1.87",
-  "validation_time": "2026-12-24T04:06:53.055260602Z",
+  "validation_time": "2026-12-24T06:26:22.920739Z",
   "suites_allowed": [
     "rsa",
     "ml-dsa-44",
@@ -33,7 +33,7 @@
   },
   "files_read": 536729,
   "bytes_read": 796494895,
-  "wall_ms": 106850,
-  "peak_heap_mb": 976,
+  "wall_ms": 180275,
+  "peak_heap_mb": 901,
   "findings": []
 }

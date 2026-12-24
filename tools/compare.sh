@@ -20,12 +20,15 @@ export PQC_COMPOSITE_PROVIDER_MODULE="$B/composite-provider/composite.so"
 rm -rf "$work"; mkdir -p "$work"
 tals=("$tree"/tals/*.tal)
 args=("expected=$tree/expected-vrps.csv")
+aargs=()
+[ -f "$tree/expected-aspas.csv" ] && aargs+=("expected=$tree/expected-aspas.csv")
 
 t0=$(date +%s.%N)
-"$here/so" check $(printf -- '--tal %s ' "${tals[@]}") --cache "$tree/cache" --vrps "$work/second-opinion.csv" \
+"$here/so" check $(printf -- '--tal %s ' "${tals[@]}") --cache "$tree/cache" --vrps "$work/second-opinion.csv" --aspas "$work/second-opinion-aspas.csv" \
   --report "$work/second-opinion.json" ${SO_ARGS:-} >/dev/null 2>"$work/second-opinion.err"
 echo "second-opinion $(echo "$(date +%s.%N) - $t0" | bc)" >> "$work/seconds.txt"
 args+=("second-opinion=$work/second-opinion.csv")
+aargs+=("second-opinion=$work/second-opinion-aspas.csv")
 
 run_rpki_client() { # name binary flags...
   local name=$1 bin=$2; shift 2
@@ -38,6 +41,16 @@ run_rpki_client() { # name binary flags...
   echo "$name $(echo "$(date +%s.%N) - $t0" | bc)" >> "$work/seconds.txt"
   [ -f "$work/$name-out/csv" ] && cp "$work/$name-out/csv" "$work/$name.csv" || echo "ASN,IP Prefix,Max Length" > "$work/$name.csv"
   args+=("$name=$work/$name.csv")
+  # rpki-client lists ASPAs in its JSON output; Routinator needs a build feature for them, so it is left out.
+  if [ -f "$work/$name-out/json" ] && command -v python3 >/dev/null; then
+    python3 - "$work/$name-out/json" > "$work/$name-aspas.csv" <<'PY'
+import json, sys
+print("Customer ASN,Providers")
+for a in json.load(open(sys.argv[1])).get("aspas", []):
+    print("AS%d,%s" % (a["customer_asid"], " ".join("AS%d" % p for p in sorted(a["providers"]))))
+PY
+    aargs+=("$name=$work/$name-aspas.csv")
+  fi
 }
 run_rpki_client rpki-client-experimental "$B/rpki-client-composite/src/rpki-client" -x
 [ -n "${WITH_UNMODIFIED:-}" ] && run_rpki_client rpki-client-unmodified "$B/rpki-client-baseline/src/rpki-client"
@@ -81,5 +94,6 @@ fi
 
 "$here/so" diff "${args[@]}" 2>/dev/null > "$work/diff.json"
 status=$?
+"$here/so" diff "${aargs[@]}" --aspas 2>/dev/null > "$work/diff-aspas.json" || status=3
 cat "$work/diff.json"
 exit $status

@@ -36,6 +36,10 @@ in `results/damage-cases.csv`. 97 agree. The six that do not fall into four
 groups. Each damaged object is internally consistent and correctly signed, so
 only the one rule under test can reject it.
 
+<p align="center">
+  <img src="docs/img/findings.svg" width="100%" alt="SHA-256 digest with a new suite: second-opinion and patched rpki-client reject, patched Routinator accepts. SHA-512 digest on an RSA object: the same. Composite signature labelled as ML-DSA-65: second-opinion and patched Routinator reject, patched rpki-client accepts. RSA one-time key under a new-suite authority, which the draft leaves open: second-opinion rejects by default, both patched checkers accept.">
+</p>
+
 ### a. Patched Routinator accepts SHA-256 as the CMS digest with the new suites
 
 Case `roa-digest-sha256`, composite and ML-DSA-65. The draft (section 9.2)
@@ -87,6 +91,8 @@ as RSA even though its authority has already switched.
 
 ### Also noted
 
+The exact test trees for a to d are in `examples/findings/`.
+
 - `roa-signature-ecdsa-second-form`: the ECDSA half of a composite signature
   in its "high-S" form is accepted by all three. Signatures are therefore
   malleable in that half. That is normal for ECDSA and harmless here, but a
@@ -99,40 +105,47 @@ anchors, 55,940 authorities in total, 366,357 ROA files, 2,552 ASPAs, 536,729
 files, 541,536 routes), generated with `so forge --shape public --scale 1.0
 --seed 1`:
 
-| Tree | Size on the wire | Expected | second-opinion | rpki-client (patched) | Routinator (patched) | rpki-client (unmodified) |
+| Tree | Size | Expected | second-opinion | rpki-client (patched) | Routinator (patched) | rpki-client (unmodified) |
 | --- | --- | --- | --- | --- | --- | --- |
 | All RSA | 0.80 GB | 541,536 | 541,536 | 541,536 | 541,536 | 541,536 |
-| All composite ML-DSA-65 + P-256 | 4.65 GB | 541,536 | 541,536 | 541,536 | 541,536 | not run |
+| All composite ML-DSA-65 + P-256 | 4.65 GB | 541,536 | 541,536 | 541,536 | 541,536 | 0 |
 | Mixed: RSA, with everything under trust anchor 0 switched to composite | 2.54 GB | 541,536 | 541,536 | 541,536 | 541,536 | 295,383 |
 
-The route lists are identical line for line, not just in count.
+The route lists are identical line for line, not just in count. The ASPA
+lists from second-opinion and rpki-client are identical too (2,552 on each
+tree; the unmodified rpki-client gives 2,552, 0 and 1,491). Routinator's ASPA
+output was not compared, because the lab's build leaves that feature off.
 
 What this shows:
 
 - The three checkers, on two unrelated signature engines, agree on a tree
   with the size and spread of the public RPKI under every configuration.
 - The all-composite tree is 5.8 times the size of the all-RSA tree.
-- On the mixed tree a checker that was never upgraded silently loses the
-  246,153 routes under the switched part and keeps the rest. Running
-  second-opinion with `--suites rsa` gives exactly the same 295,383 routes as
-  the unmodified rpki-client, so the two engines also agree on what an old
-  checker sees.
+- A checker that was never upgraded sees nothing at all in the all-composite
+  tree. On the mixed tree it silently loses the 246,153 routes under the
+  switched part and keeps the rest, with no error. Running second-opinion
+  with `--suites rsa` gives exactly the same 295,383 routes as the unmodified
+  rpki-client, so the two engines also agree on what an old checker sees.
 
-Time and memory on a 4-core cloud machine, files read from local disk:
+Time and peak memory on a 4-core cloud machine, files read from local disk,
+nothing else running:
 
-| Tree | second-opinion | rpki-client (patched) | Routinator (patched, includes copying the tree over local rsync) |
+| Tree | second-opinion | rpki-client (patched) | Routinator (patched) |
 | --- | --- | --- | --- |
-| All RSA | 108 s, 1.0 GB heap | 63 s, 0.7 GB | 84 s, 0.3 GB |
-| All composite | 261 s, 2.6 GB heap | 283 s, 1.7 GB | 431 s, 0.6 GB |
-| Mixed | 270 s, 2.7 GB heap | 152 s, 1.1 GB | 292 s, 0.4 GB |
+| All RSA | 182 s, 0.9 GB | 58 s, 0.7 GB | 48 s, 0.3 GB |
+| All composite | 212 s, 3.0 GB | 287 s, 1.7 GB | 300 s, 0.6 GB |
+| Mixed | 196 s, 2.3 GB | 210 s, 1.1 GB | 291 s, 0.4 GB |
 
-Treat the composite and mixed timings as rough: another job was using the
-same machine while they ran. The RSA row was measured alone. Raw numbers are
+Read these for scale, not as a ranking. second-opinion's memory is Java heap,
+the others are resident memory. second-opinion ran first on each tree, so it
+also paid for reading the files from a cold disk, which is most of its RSA
+time (the same run with the files already in memory took 108 s). Routinator's
+time includes copying the tree through a local rsync daemon. The clear signal
+is the change from RSA to composite: roughly 5 to 6 times slower for the two
+OpenSSL-based checkers, and two to three times their memory. Raw numbers are
 in `results/full-size/`.
 
-Limits of this part: the tree's shape is synthetic (see the README), only
-route lists were compared across checkers (ASPA output was checked against
-the answer sheet for second-opinion only), and the full-size trees themselves
-are not stored in this repository because they can be regenerated with the
-command above. Keys are random, so a regenerated tree has the same routes but
-different signatures.
+Limits of this part: the tree's shape is synthetic (see the README), and the
+full-size trees themselves are not stored in this repository because they can
+be regenerated with the command above. Keys are random, so a regenerated tree
+has the same routes but different signatures.

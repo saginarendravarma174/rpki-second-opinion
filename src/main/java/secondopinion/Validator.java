@@ -268,7 +268,7 @@ public final class Validator {
                 if (o.ee.resources.asInherit) throw new Bad("aspa.ee-inherits");
                 Payloads.Aspa a = Payloads.aspa(o.content);
                 if (!eff.containsAs(a.customer())) throw new Bad("aspa.customer-not-covered");
-                res.aspas.add(a.customer() + ":" + a.providers());
+                res.aspas.add(Payloads.aspaCsv(a.customer(), a.providers()));
             }
         }
     }

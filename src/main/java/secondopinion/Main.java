@@ -29,11 +29,11 @@ public final class Main {
             second-opinion: an independent checker for post-quantum RPKI experiments
 
               check   --tal FILE [--tal FILE ...] (--cache DIR | --map URI=DIR ...) [--at TIME]
-                      [--suites a,b] [--mixing none|ca|any] [--vrps FILE] [--report FILE] [--threads N]
+                      [--suites a,b] [--mixing none|ca|any] [--vrps FILE] [--aspas FILE] [--report FILE] [--threads N]
               forge   --out DIR [--shape tiny|public] [--scale X] [--seed N] --suite NAME
                       [--ta-suite N=NAME] [--subtree-suite N=NAME] [--rsa-ee-pool N] [--object-days N] [--at TIME]
               damage  --out DIR --suite NAME [--ta-suite NAME] [--case NAME] [--at TIME]
-              diff    name=A.csv name=B.csv [name=C.csv ...]
+              diff    name=A.csv name=B.csv [name=C.csv ...] [--aspas]
               inspect FILE --issuer CERT
 
             Suites: rsa, ml-dsa-44, ml-dsa-65, ml-dsa-87, composite-mldsa65-p256
@@ -86,6 +86,11 @@ public final class Main {
             StringBuilder b = new StringBuilder("ASN,IP Prefix,Max Length\n");
             for (Payloads.Vrp v : r.sortedVrps()) b.append(v.csv()).append('\n');
             Files.writeString(Path.of(a.need("vrps")), b, StandardCharsets.US_ASCII);
+        }
+        if (a.has("aspas")) {
+            StringBuilder b = new StringBuilder("Customer ASN,Providers\n");
+            for (String line : new java.util.TreeSet<>(r.aspas)) b.append(line).append('\n');
+            Files.writeString(Path.of(a.need("aspas")), b, StandardCharsets.US_ASCII);
         }
         Map<String, Object> rep = report(r, o);
         if (a.has("report")) Files.writeString(Path.of(a.need("report")), Json.write(rep));

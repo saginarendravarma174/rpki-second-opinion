@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 384" width="960" height="384" role="img" aria-labelledby="t d">
+  <title id="t">What each kind of checker sees on a mixed tree</title>
+  <desc id="d">Five RSA trust anchors. Everything under trust anchor 0 is re-signed with the composite suite. Upgraded checkers all output the same 541,536 routes. A checker that was never upgraded outputs 295,383 routes and silently misses the other 246,153.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h { font-size: 20px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .dim { fill: #94a3b8; }
+    .faint { fill: #64748b; }
+    .node { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .wire { stroke: #475569; stroke-width: 2; fill: none; }
+    .ok { fill: #4ade80; } .bad { fill: #f87171; } .warn { fill: #fbbf24; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="382" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="46" class="h">A mixed tree: one part has switched, the rest has not</text>
+  <text x="40" y="70" class="s dim">Five trust anchors, all RSA. Everything under the first one is re-signed with the composite suite.</text>
+  <rect x="60" y="96" width="120" height="40" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="120" y="121" text-anchor="middle" class="s">anchor 0 · RSA</text>
+  <path class="wire" d="M120,136 V160"/>
+  <path class="wire" d="M120,160 L76,178"/>
+  <rect x="60" y="178" width="32" height="26" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+  <path class="wire" d="M120,160 L120,178"/>
+  <rect x="104" y="178" width="32" height="26" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+  <path class="wire" d="M120,160 L164,178"/>
+  <rect x="148" y="178" width="32" height="26" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="120" y="226" text-anchor="middle" class="s" style="fill:#a78bfa">authorities: composite</text>
+  <rect x="240" y="96" width="120" height="40" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="300" y="121" text-anchor="middle" class="s">anchor 1 · RSA</text>
+  <path class="wire" d="M300,136 V160"/>
+  <path class="wire" d="M300,160 L256,178"/>
+  <rect x="240" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M300,160 L300,178"/>
+  <rect x="284" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M300,160 L344,178"/>
+  <rect x="328" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="300" y="226" text-anchor="middle" class="s" style="fill:#38bdf8">authorities: RSA</text>
+  <rect x="420" y="96" width="120" height="40" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="480" y="121" text-anchor="middle" class="s">anchor 2 · RSA</text>
+  <path class="wire" d="M480,136 V160"/>
+  <path class="wire" d="M480,160 L436,178"/>
+  <rect x="420" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M480,160 L480,178"/>
+  <rect x="464" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M480,160 L524,178"/>
+  <rect x="508" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="480" y="226" text-anchor="middle" class="s" style="fill:#38bdf8">authorities: RSA</text>
+  <rect x="600" y="96" width="120" height="40" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="660" y="121" text-anchor="middle" class="s">anchor 3 · RSA</text>
+  <path class="wire" d="M660,136 V160"/>
+  <path class="wire" d="M660,160 L616,178"/>
+  <rect x="600" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M660,160 L660,178"/>
+  <rect x="644" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M660,160 L704,178"/>
+  <rect x="688" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="660" y="226" text-anchor="middle" class="s" style="fill:#38bdf8">authorities: RSA</text>
+  <rect x="780" y="96" width="120" height="40" rx="8" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="840" y="121" text-anchor="middle" class="s">anchor 4 · RSA</text>
+  <path class="wire" d="M840,136 V160"/>
+  <path class="wire" d="M840,160 L796,178"/>
+  <rect x="780" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M840,160 L840,178"/>
+  <rect x="824" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <path class="wire" d="M840,160 L884,178"/>
+  <rect x="868" y="178" width="32" height="26" rx="6" fill="#0c2a44" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="840" y="226" text-anchor="middle" class="s" style="fill:#38bdf8">authorities: RSA</text>
+  <line x1="40" y1="250" x2="920" y2="250" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="282" class="t">Upgraded checkers</text>
+  <text x="40" y="300" class="s dim">second-opinion, patched rpki-client, patched Routinator</text>
+  <rect x="400" y="268" width="520" height="34" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="660" y="290" text-anchor="middle" class="t">541,536 routes, the same list from all three</text>
+
+  <text x="40" y="340" class="t">A checker that was never upgraded</text>
+  <text x="40" y="358" class="s dim">unmodified rpki-client; second-opinion with --suites rsa</text>
+  <rect x="400" y="326" width="284" height="34" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="542" y="348" text-anchor="middle" class="t">295,383 routes</text>
+  <rect x="684" y="326" width="236" height="34" rx="8" fill="#2a0f12" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="802" y="348" text-anchor="middle" class="t bad">246,153 missing, no error</text>
+</svg>

@@ -27,6 +27,17 @@ final class Diff {
         return s;
     }
 
+    /** ASPA lists: one "customer,providers" line each, header skipped, compared as text. */
+    static Set<String> loadAspas(Path p) throws Exception {
+        Set<String> s = new TreeSet<>();
+        for (String line : Files.readAllLines(p)) {
+            line = line.strip();
+            if (line.isEmpty() || !line.toUpperCase().startsWith("AS") || !Character.isDigit(line.charAt(2))) continue;
+            s.add(line.toUpperCase());
+        }
+        return s;
+    }
+
     /** Arguments are name=file pairs; the first is the reference. Exit status 0 when all agree. */
     static int main(Main.Args a) throws Exception {
         List<String> names = new ArrayList<>();
@@ -34,13 +45,14 @@ final class Diff {
         for (String r : a.rest) {
             int eq = r.indexOf('=');
             names.add(eq < 0 ? r : r.substring(0, eq));
-            sets.add(load(Path.of(eq < 0 ? r : r.substring(eq + 1))));
+            Path file = Path.of(eq < 0 ? r : r.substring(eq + 1));
+            sets.add(a.has("aspas") ? loadAspas(file) : load(file));
         }
         Map<String, Object> out = new LinkedHashMap<>();
         boolean same = true;
         Map<String, Object> counts = new LinkedHashMap<>();
         for (int i = 0; i < sets.size(); i++) counts.put(names.get(i), sets.get(i).size());
-        out.put("vrps", counts);
+        out.put(a.has("aspas") ? "aspas" : "vrps", counts);
         List<Object> diffs = new ArrayList<>();
         for (int i = 1; i < sets.size(); i++) {
             Set<String> missing = new TreeSet<>(sets.get(0)); missing.removeAll(sets.get(i));

@@ -1,0 +1,24 @@
+{
+  "aspas": {
+    "second-opinion": 2552,
+    "rpki-client-experimental": 2552,
+    "rpki-client-unmodified": 0
+  },
+  "agree": false,
+  "differences": [
+    {
+      "checker": "rpki-client-unmodified",
+      "reference": "second-opinion",
+      "missing": 2552,
+      "extra": 0,
+      "missing_sample": [
+        "AS1000029,AS2000000701 AS2000001920",
+        "AS1000032,AS2000000387 AS2000001443",
+        "AS1000034,AS2000000510 AS2000001836",
+        "AS1000075,AS2000000269 AS2000001051 AS2000002833",
+        "AS1000095,AS2000000122 AS2000001317 AS2000002032"
+      ],
+      "extra_sample": []
+    }
+  ]
+}

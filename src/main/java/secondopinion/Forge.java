@@ -61,6 +61,7 @@ public final class Forge {
         public final Map<String, LongAdder> count = new ConcurrentHashMap<>(), bytes = new ConcurrentHashMap<>();
         public final java.util.Set<Payloads.Vrp> vrps = ConcurrentHashMap.newKeySet();
         public final LongAdder aspas = new LongAdder();
+        public final java.util.Set<String> aspaLines = java.util.concurrent.ConcurrentHashMap.newKeySet();
         void add(String type, int n) { count.computeIfAbsent(type, k -> new LongAdder()).increment(); bytes.computeIfAbsent(type, k -> new LongAdder()).add(n); }
     }
 
@@ -218,6 +219,9 @@ public final class Forge {
         Collections.sort(l);
         for (Payloads.Vrp v : l) b.append(v.csv()).append('\n');
         Files.writeString(out.resolve("expected-vrps.csv"), b, StandardCharsets.US_ASCII);
+        StringBuilder ab = new StringBuilder("Customer ASN,Providers\n");
+        for (String line : new java.util.TreeSet<>(stats.aspaLines)) ab.append(line).append('\n');
+        Files.writeString(out.resolve("expected-aspas.csv"), ab, StandardCharsets.US_ASCII);
     }
 
     private void write(String uri, byte[] data, String type) {
@@ -324,7 +328,7 @@ public final class Forge {
                     null, Resources.encodeAs(List.of(new long[] {n.asn, n.asn}), false), fault(uri));
             write(uri, obj, "asa");
             hashes.put(name, Crypto.sha256(obj));
-            if (!n.dead) stats.aspas.increment();
+            if (!n.dead) { stats.aspas.increment(); List<Long> sorted = new ArrayList<>(providers); Collections.sort(sorted); stats.aspaLines.add(Payloads.aspaCsv(n.asn, sorted)); }
         }
 
         // CRL.

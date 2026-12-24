@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 394" width="960" height="394" role="img" aria-labelledby="t d">
+  <title id="t">The four disagreements</title>
+  <desc id="d">A table of four test cases against three checkers. SHA-256 digest with a new suite: second-opinion and patched rpki-client reject, patched Routinator accepts. SHA-512 digest on an RSA object: same. Composite signature labelled as ML-DSA-65: second-opinion and patched Routinator reject, patched rpki-client accepts. RSA one-time key under a new suite, which the draft leaves open: second-opinion rejects by default, both patched checkers accept.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h { font-size: 20px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .dim { fill: #94a3b8; }
+    .faint { fill: #64748b; }
+    .node { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .wire { stroke: #475569; stroke-width: 2; fill: none; }
+    .ok { fill: #4ade80; } .bad { fill: #f87171; } .warn { fill: #fbbf24; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="392" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="46" class="h">Where the checkers disagree</text>
+  <text x="40" y="70" class="s dim">Each test file is consistent and correctly signed, so only the one rule under test can reject it.</text>
+  <text x="410" y="108" text-anchor="middle" class="s dim">The draft and RFCs</text>
+  <text x="540" y="108" text-anchor="middle" class="s dim">second-opinion</text>
+  <text x="680" y="108" text-anchor="middle" class="s dim">rpki-client (patched)</text>
+  <text x="830" y="108" text-anchor="middle" class="s dim">Routinator (patched)</text>
+  <rect x="40" y="126" width="880" height="48" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="56" y="155" class="s"><tspan class="faint">1  </tspan>SHA-256 digest with a new suite</text>
+  <text x="410" y="155" text-anchor="middle" class="s" style="fill:#94a3b8">forbidden</text>
+  <rect x="494" y="136" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="540" y="155" text-anchor="middle" class="s ok">rejects</text>
+  <rect x="634" y="136" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="680" y="155" text-anchor="middle" class="s ok">rejects</text>
+  <rect x="784" y="136" width="92" height="28" rx="14" fill="#2a0f12" stroke="#ef4444"/>
+  <text x="830" y="155" text-anchor="middle" class="s bad">accepts</text>
+  <rect x="40" y="184" width="880" height="48" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="56" y="213" class="s"><tspan class="faint">2  </tspan>SHA-512 digest on an RSA object</text>
+  <text x="410" y="213" text-anchor="middle" class="s" style="fill:#94a3b8">forbidden</text>
+  <rect x="494" y="194" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="540" y="213" text-anchor="middle" class="s ok">rejects</text>
+  <rect x="634" y="194" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="680" y="213" text-anchor="middle" class="s ok">rejects</text>
+  <rect x="784" y="194" width="92" height="28" rx="14" fill="#2a0f12" stroke="#ef4444"/>
+  <text x="830" y="213" text-anchor="middle" class="s bad">accepts</text>
+  <rect x="40" y="242" width="880" height="48" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="56" y="271" class="s"><tspan class="faint">3  </tspan>Composite signature labelled ML-DSA-65</text>
+  <text x="410" y="271" text-anchor="middle" class="s" style="fill:#94a3b8">forbidden</text>
+  <rect x="494" y="252" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="540" y="271" text-anchor="middle" class="s ok">rejects</text>
+  <rect x="634" y="252" width="92" height="28" rx="14" fill="#2a0f12" stroke="#ef4444"/>
+  <text x="680" y="271" text-anchor="middle" class="s bad">accepts</text>
+  <rect x="784" y="252" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="830" y="271" text-anchor="middle" class="s ok">rejects</text>
+  <rect x="40" y="300" width="880" height="48" rx="10" fill="#111827" stroke="#1e293b"/>
+  <text x="56" y="329" class="s"><tspan class="faint">4  </tspan>RSA one-time key under a new suite</text>
+  <text x="410" y="329" text-anchor="middle" class="s" style="fill:#fbbf24">open question</text>
+  <rect x="494" y="310" width="92" height="28" rx="14" fill="#052e1a" stroke="#22c55e"/>
+  <text x="540" y="329" text-anchor="middle" class="s ok">rejects*</text>
+  <rect x="634" y="310" width="92" height="28" rx="14" fill="#2a1a05" stroke="#f59e0b"/>
+  <text x="680" y="329" text-anchor="middle" class="s warn">accepts</text>
+  <rect x="784" y="310" width="92" height="28" rx="14" fill="#2a1a05" stroke="#f59e0b"/>
+  <text x="830" y="329" text-anchor="middle" class="s warn">accepts</text>
+  <text x="40" y="372" class="s faint">* by default; accepts with --mixing any. Rows 1 to 3 hold for the lab's experimental patches only, not for released rpki-client or Routinator.</text>
+</svg>

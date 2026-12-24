@@ -1,3 +1,4 @@
-second-opinion 261.214241498
-rpki-client-experimental 282.707828698
-routinator-experimental(with local rsync fetch) 431.170499038
+second-opinion 211.533067350
+rpki-client-experimental 287.000518647
+rpki-client-unmodified .026080063
+routinator-experimental(with local rsync fetch) 300.184345026

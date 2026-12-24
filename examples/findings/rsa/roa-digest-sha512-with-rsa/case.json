@@ -1,0 +1,10 @@
+{
+  "name": "roa-digest-sha512-with-rsa",
+  "fault": "an RSA-signed object that uses SHA-512 where RFC 7935 requires SHA-256",
+  "damaged_object": "rsync://rpki.test.invalid/repo/ta0/m0/r1.roa",
+  "expect": "minus-roa",
+  "expected_vrps": 6,
+  "ta_suite": "rsa",
+  "suite": "rsa",
+  "check_at": "2026-12-24T06:26:39Z"
+}

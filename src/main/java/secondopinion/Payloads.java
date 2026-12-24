@@ -108,6 +108,13 @@ public final class Payloads {
 
     public record Aspa(long customer, List<Long> providers) {}
 
+    /** One line of the ASPA list: "AS64496,AS64497 AS64498". */
+    public static String aspaCsv(long customer, List<Long> providers) {
+        StringBuilder b = new StringBuilder("AS").append(customer).append(',');
+        for (int i = 0; i < providers.size(); i++) b.append(i == 0 ? "" : " ").append("AS").append(providers.get(i));
+        return b.toString();
+    }
+
     /** draft-ietf-sidrops-aspa-profile: version [0] EXPLICIT 1, customer, sorted providers. */
     public static Aspa aspa(byte[] content) throws Bad {
         ASN1Sequence s = Der.seq(Der.parse(content, "ASPA"), "ASPA");

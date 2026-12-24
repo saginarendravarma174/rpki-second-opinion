@@ -1,0 +1,10 @@
+{
+  "name": "roa-signature-mislabelled",
+  "fault": "a correct signature whose label names the other new suite (plain ML-DSA-65 on a combined key, or the reverse)",
+  "damaged_object": "rsync://rpki.test.invalid/repo/ta0/m0/r1.roa",
+  "expect": "minus-roa",
+  "expected_vrps": 6,
+  "ta_suite": "composite-mldsa65-p256",
+  "suite": "composite-mldsa65-p256",
+  "check_at": "2026-12-24T06:26:37Z"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "roa-digest-sha256",
+  "fault": "new-suite object that uses SHA-256 where the draft requires SHA-512",
+  "damaged_object": "rsync://rpki.test.invalid/repo/ta0/m0/r1.roa",
+  "expect": "minus-roa",
+  "expected_vrps": 6,
+  "ta_suite": "composite-mldsa65-p256",
+  "suite": "composite-mldsa65-p256",
+  "check_at": "2026-12-24T06:26:36Z"
+}

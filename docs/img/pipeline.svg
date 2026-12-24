@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 228" width="960" height="228" role="img" aria-labelledby="t d">
+  <title id="t">The tools in order</title>
+  <desc id="d">so forge builds a tree with test keys and an answer sheet, or so damage builds 103 small trees with one fault each. so check walks the tree with Bouncy Castle and lists the routes. compare.sh runs the lab checkers on the same files. so diff reports every line that is not in every list.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h { font-size: 20px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .dim { fill: #94a3b8; }
+    .faint { fill: #64748b; }
+    .node { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .wire { stroke: #475569; stroke-width: 2; fill: none; }
+    .ok { fill: #4ade80; } .bad { fill: #f87171; } .warn { fill: #fbbf24; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="226" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="46" class="h">The tools, in the order you run them</text>
+  <rect class="node" x="40" y="72" width="160" height="128" rx="12"/>
+  <text x="56" y="102" class="t mono" style="fill:#a78bfa">so forge</text>
+  <text x="56" y="130" class="s dim">build a tree with</text>
+  <text x="56" y="150" class="s dim">test keys and an</text>
+  <text x="56" y="170" class="s dim">answer sheet</text>
+  <path class="wire" marker-end="url(#a)" d="M200,136 H218"/>
+  <rect class="node" x="220" y="72" width="160" height="128" rx="12"/>
+  <text x="236" y="102" class="t mono" style="fill:#a78bfa">so damage</text>
+  <text x="236" y="130" class="s dim">or 103 small trees,</text>
+  <text x="236" y="150" class="s dim">one precise fault</text>
+  <text x="236" y="170" class="s dim">in each</text>
+  <path class="wire" marker-end="url(#a)" d="M380,136 H398"/>
+  <rect class="node" x="400" y="72" width="160" height="128" rx="12"/>
+  <text x="416" y="102" class="t mono" style="fill:#4ade80">so check</text>
+  <text x="416" y="130" class="s dim">walk the tree,</text>
+  <text x="416" y="150" class="s dim">Bouncy Castle only,</text>
+  <text x="416" y="170" class="s dim">list the routes</text>
+  <path class="wire" marker-end="url(#a)" d="M560,136 H578"/>
+  <rect class="node" x="580" y="72" width="160" height="128" rx="12"/>
+  <text x="596" y="102" class="t mono" style="fill:#38bdf8">compare.sh</text>
+  <text x="596" y="130" class="s dim">run the lab's two</text>
+  <text x="596" y="150" class="s dim">checkers on the</text>
+  <text x="596" y="170" class="s dim">same files</text>
+  <path class="wire" marker-end="url(#a)" d="M740,136 H758"/>
+  <rect class="node" x="760" y="72" width="160" height="128" rx="12"/>
+  <text x="776" y="102" class="t mono" style="fill:#fbbf24">so diff</text>
+  <text x="776" y="130" class="s dim">report every line</text>
+  <text x="776" y="150" class="s dim">that is not in</text>
+  <text x="776" y="170" class="s dim">every list</text>
+</svg>

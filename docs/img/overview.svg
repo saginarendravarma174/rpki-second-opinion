@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-labelledby="t d">
+  <title id="t">How second-opinion is used</title>
+  <desc id="d">The same signed test files are given to three checkers: second-opinion, which verifies signatures with Bouncy Castle, and the lab's patched rpki-client and Routinator, which both use OpenSSL with a composite provider. Their route lists are compared line by line. They were identical on the full-size trees of 541,536 routes and differed on 6 of 103 single-fault cases.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e2e8f0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h { font-size: 20px; font-weight: 700; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .dim { fill: #94a3b8; }
+    .faint { fill: #64748b; }
+    .node { fill: #1e293b; stroke: #334155; stroke-width: 1.5; }
+    .wire { stroke: #475569; stroke-width: 2; fill: none; }
+    .ok { fill: #4ade80; } .bad { fill: #f87171; } .warn { fill: #fbbf24; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="408" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="46" class="h">One set of signed files, three checkers, two signature engines</text>
+  <text x="40" y="70" class="s dim">If the engines or the checkers read a file differently, the route lists differ and the difference is reported.</text>
+
+  <rect class="node" x="40" y="150" width="200" height="150" rx="12"/>
+  <text x="140" y="182" text-anchor="middle" class="t">Signed test files</text>
+  <text x="140" y="206" text-anchor="middle" class="s dim">certificates, CRLs,</text>
+  <text x="140" y="224" text-anchor="middle" class="s dim">manifests, ROAs, ASPAs</text>
+  <text x="140" y="256" text-anchor="middle" class="s mono" style="fill:#a78bfa">RSA · ML-DSA · composite</text>
+  <text x="140" y="280" text-anchor="middle" class="s faint">from the lab, or forged here</text>
+
+  <path class="wire" marker-end="url(#a)" d="M240,200 C290,200 290,130 338,130"/>
+  <path class="wire" marker-end="url(#a)" d="M240,225 L338,225"/>
+  <path class="wire" marker-end="url(#a)" d="M240,250 C290,250 290,320 338,320"/>
+
+  <rect x="340" y="96" width="250" height="68" rx="12" fill="#052e1a" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="356" y="124" class="t">second-opinion</text>
+  <text x="356" y="146" class="s" style="fill:#4ade80">Bouncy Castle · Java · this project</text>
+
+  <rect class="node" x="340" y="191" width="250" height="68" rx="12"/>
+  <text x="356" y="219" class="t">rpki-client</text>
+  <text x="356" y="241" class="s dim">lab patch · OpenSSL + provider</text>
+
+  <rect class="node" x="340" y="286" width="250" height="68" rx="12"/>
+  <text x="356" y="314" class="t">Routinator</text>
+  <text x="356" y="336" class="s dim">lab patch · OpenSSL + provider</text>
+
+  <path d="M604,196 h10 v154 h-10" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text x="604" y="378" class="s faint" text-anchor="end">same signature engine</text>
+
+  <path class="wire" marker-end="url(#a)" d="M590,130 C650,130 650,205 698,205"/>
+  <path class="wire" marker-end="url(#a)" d="M616,225 L698,225"/>
+  <path class="wire" marker-end="url(#a)" d="M616,320 C660,320 660,245 698,245"/>
+
+  <rect class="node" x="700" y="180" width="220" height="90" rx="12"/>
+  <text x="810" y="212" text-anchor="middle" class="t">Compare route lists</text>
+  <text x="810" y="234" text-anchor="middle" class="s dim">line by line, against</text>
+  <text x="810" y="252" text-anchor="middle" class="s dim">the answer sheet</text>
+
+  <rect x="700" y="96" width="220" height="62" rx="12" fill="#052e1a" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="810" y="122" text-anchor="middle" class="t ok">Same list</text>
+  <text x="810" y="143" text-anchor="middle" class="s dim">541,536 routes, full-size trees</text>
+
+  <rect x="700" y="292" width="220" height="62" rx="12" fill="#2a1a05" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="810" y="318" text-anchor="middle" class="t warn">Different</text>
+  <text x="810" y="339" text-anchor="middle" class="s dim">6 of 103 single-fault cases</text>
+  <path class="wire" d="M810,180 V158"/><path class="wire" d="M810,270 V292"/>
+</svg>

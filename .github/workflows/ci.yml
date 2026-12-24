@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow only reads the code. It holds no secrets and publishes nothing.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      # Builds the jar and runs every test. No network is needed after Maven has its packages.
+      - run: mvn --batch-mode --no-transfer-progress package
+      - name: Round trip on a small public-shaped tree
+        run: |
+          ./so forge --out "$RUNNER_TEMP/tree" --shape public --scale 0.01 --suite composite-mldsa65-p256 > /dev/null
+          ./so check $(printf -- '--tal %s ' "$RUNNER_TEMP"/tree/tals/*.tal) --cache "$RUNNER_TEMP/tree/cache" \
+            --vrps "$RUNNER_TEMP/vrps.csv" --aspas "$RUNNER_TEMP/aspas.csv" > /dev/null
+          ./so diff expected="$RUNNER_TEMP/tree/expected-vrps.csv" second-opinion="$RUNNER_TEMP/vrps.csv"
+          ./so diff expected="$RUNNER_TEMP/tree/expected-aspas.csv" second-opinion="$RUNNER_TEMP/aspas.csv" --aspas

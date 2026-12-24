@@ -1,2 +1,3 @@
-rpki-client-experimental maxrss_kb 1708860
-routinator-experimental maxrss_kb 557416
+rpki-client-experimental maxrss_kb 1708384
+rpki-client-unmodified maxrss_kb 6884
+routinator-experimental maxrss_kb 556696
