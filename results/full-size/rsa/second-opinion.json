@@ -1,0 +1,39 @@
+{
+  "checker": "second-opinion 0.1.0",
+  "crypto": "Bouncy Castle 1.87",
+  "validation_time": "2026-12-24T04:06:53.055260602Z",
+  "suites_allowed": [
+    "rsa",
+    "ml-dsa-44",
+    "ml-dsa-65",
+    "ml-dsa-87",
+    "composite-mldsa65-p256"
+  ],
+  "mixing": "ca",
+  "trust_anchor_ok": true,
+  "vrps": 541536,
+  "aspas": 2552,
+  "publication_points_ok": 55940,
+  "publication_points_failed": 0,
+  "accepted": {
+    "aspa": 2552,
+    "certificate": 55935,
+    "crl": 55940,
+    "manifest": 55940,
+    "roa": 366357,
+    "trust-anchor": 5
+  },
+  "rejected": {},
+  "cas_by_key_suite": {
+    "rsa": 55940
+  },
+  "mixed_links": 0,
+  "signature_checks": {
+    "rsa": 961578
+  },
+  "files_read": 536729,
+  "bytes_read": 796494895,
+  "wall_ms": 106850,
+  "peak_heap_mb": 976,
+  "findings": []
+}

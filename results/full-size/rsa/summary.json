@@ -1,0 +1,32 @@
+{
+  "generator": "second-opinion 0.1.0, Bouncy Castle 1.87",
+  "shape": "public",
+  "scale": "1.0",
+  "seed": "1",
+  "base_suite": "rsa",
+  "ta_suite": [],
+  "subtree_suite": [],
+  "valid_from": "2026-12-24T02:20:36Z",
+  "objects_valid_until": "2027-01-07T03:20:36Z",
+  "check_at": "2026-12-24T03:20:36Z",
+  "objects": {
+    "asa": 2552,
+    "cer": 55940,
+    "crl": 55940,
+    "mft": 55940,
+    "roa": 366357
+  },
+  "bytes": {
+    "asa": 4060231,
+    "cer": 64747571,
+    "crl": 23571449,
+    "mft": 114674546,
+    "roa": 589441098
+  },
+  "total_objects": 536729,
+  "total_bytes": 796494895,
+  "expected_vrps": 541536,
+  "expected_aspas": 2552,
+  "rsa_ee_key_pool": 256,
+  "wall_seconds": 2762.494953998
+}

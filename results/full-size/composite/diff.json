@@ -1,0 +1,10 @@
+{
+  "vrps": {
+    "expected": 541536,
+    "second-opinion": 541536,
+    "rpki-client-experimental": 541536,
+    "routinator-experimental": 541536
+  },
+  "agree": true,
+  "differences": []
+}

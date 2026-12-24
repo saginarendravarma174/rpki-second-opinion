@@ -1,0 +1,26 @@
+{
+  "vrps": {
+    "expected": 541536,
+    "second-opinion": 541536,
+    "rpki-client-experimental": 541536,
+    "rpki-client-unmodified": 295383,
+    "routinator-experimental": 541536
+  },
+  "agree": false,
+  "differences": [
+    {
+      "checker": "rpki-client-unmodified",
+      "reference": "expected",
+      "missing": 246153,
+      "extra": 0,
+      "missing_sample": [
+        "AS1000001,16.0.0.0/27,27",
+        "AS1000001,2000:0:2::/48,56",
+        "AS1000002,16.0.1.0/27,27",
+        "AS1000002,2000:1:101::/49,57",
+        "AS1000002,2000:1:102::/49,49"
+      ],
+      "extra_sample": []
+    }
+  ]
+}

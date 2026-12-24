@@ -1,0 +1,8 @@
+{
+  "vrps": {
+    "rpki-client-unmodified": 295383,
+    "second-opinion-rsa-only": 295383
+  },
+  "agree": true,
+  "differences": []
+}
